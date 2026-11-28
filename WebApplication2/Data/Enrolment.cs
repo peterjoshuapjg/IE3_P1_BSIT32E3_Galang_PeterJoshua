@@ -2,14 +2,22 @@
 
 namespace IE3_P1.Data
 {
-    public class Enrollment
+    public class Enrolment
     {
         [Key]
         public int Id { get; set; }
+
+        [Required]
         public int StudentId { get; set; }
+
+        [Required]
         public int CourseId { get; set; }
 
-        public List<Subject> Subjects { get; set; } = new List<Subject>();
+        [Required]
+        public DateTime EnrollDate { get; set; }
+
         public Student? Student { get; set; }
+        public Course? Course { get; set; }
+        public List<Subject> Subjects { get; set; } = new List<Subject>();
     }
 }

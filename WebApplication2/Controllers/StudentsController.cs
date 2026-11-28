@@ -47,7 +47,7 @@ namespace IE3_P1.Controllers
 
         // PUT: api/students/{id}
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateStudent(int id, [FromBody] UpdateStudentRequest request)
+        public async Task<IActionResult> UpdateStudent(int id, [FromBody] UpdateStudentRequest request) 
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);

@@ -21,5 +21,9 @@
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="8.0.34" />
   </ItemGroup>
-
+  <ItemGroup>
+    <Folder Include="Controllers\" />
+    <Folder Include="DTO\Students\" />
+    <Folder Include="Repositories\" />
+  </ItemGroup>
 </Project>
