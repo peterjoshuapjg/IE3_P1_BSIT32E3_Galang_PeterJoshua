@@ -39,14 +39,14 @@
         <a href="instructions.html">Instructions</a>
         <a href="students.html">Students</a>
         <a href="subjects.html">Subjects</a>
-        <a href="courses.html">Courses</a>
-        <a href="enrolment.html" class="active">Enrolment</a>
+        <a href="courses.html" class="active">Courses</a>
+        <a href="enrollment.html">Enrollment</a>
     </nav>
 
     <main>
         <div class="container">
             <div class="form-section">
-                <h2 id="formTitle">Add Enrolment</h2>
+                <h2 id="formTitle">Add Enrollment</h2>
                 <input type="hidden" id="enrollmentId">
                 <!-- CREATE: a student is not yet existing -> send student details (not studentId). -->
                 <div class="form-row">
@@ -104,9 +104,9 @@
         // (Self-contained; the courses-only api.js is intentionally not loaded on this page.)
         // NOTE: a Student can only be created in Enrollment; this page never creates standalone students.
         // API base URLs — hardcoded; app must run on port 8000 (see launchSettings + instructions). NOT relative.
-        const ENROLLMENTS_API_BASE = 'http://localhost:8000/api/enrollments';
-        const SUBJECTS_API_BASE = 'http://localhost:8000/api/subjects';
-        const COURSES_API_BASE = 'http://localhost:8000/api/courses';
+        const ENROLLMENTS_API_BASE = 'https://localhost:8000/api/enrollments';
+        const SUBJECTS_API_BASE = 'https://localhost:8000/api/subjects';
+        const COURSES_API_BASE = 'https://localhost:8000/api/courses';
 
         /** Simple email validation (required + valid format). */
         const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -132,14 +132,14 @@
             enrollments.forEach(e => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                  <td>${e.id}</td>
-                  <td>${e.studentId}</td>
-                  <td>${e.courseId}</td>
-                  <td>${(e.enrollDate ?? '').toString().slice(0, 10)}</td>
-                  <td class="actions">
-                    <button class="btn-edit" onclick="editEnrollment(${e.id})">Edit</button>
-                    <button class="btn-delete" onclick="deleteEnrollment(${e.id})">Delete</button>
-                  </td>`;
+                      <td>${e.id}</td>
+                      <td>${e.studentId}</td>
+                      <td>${e.courseId}</td>
+                      <td>${(e.enrollDate ?? '').toString().slice(0, 10)}</td>
+                      <td class="actions">
+                        <button class="btn-edit" onclick="editEnrollment(${e.id})">Edit</button>
+                        <button class="btn-delete" onclick="deleteEnrollment(${e.id})">Delete</button>
+                      </td>`;
                 tbody.appendChild(tr);
             });
         }

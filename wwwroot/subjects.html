@@ -37,9 +37,9 @@
     <nav>
         <a href="instructions.html">Instructions</a>
         <a href="students.html">Students</a>
-        <a href="subjects.html" class="active">Subjects</a>
-        <a href="courses.html">Courses</a>
-        <a href="enrolment.html">Enrolment</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="courses.html" class="active">Courses</a>
+        <a href="enrollment.html">Enrollment</a>
     </nav>
 
     <main>
@@ -85,7 +85,7 @@
         // Page-specific JS: hard-wired CRUD against the Subjects API (/api/subjects)
         // (Self-contained; the courses-only api.js is intentionally not loaded on this page.)
         // API base URL — hardcoded; app must run on port 8000 (see launchSettings + instructions). NOT relative.
-        const SUBJECTS_API_BASE = 'http://localhost:8000/api/subjects';
+        const SUBJECTS_API_BASE = 'https://localhost:8000/api/subjects';
 
         /** Load all subjects and populate the table */
         async function loadSubjects() {
@@ -107,14 +107,14 @@
             subjects.forEach(s => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                  <td>${s.id}</td>
-                  <td>${s.code}</td>
-                  <td>${s.name}</td>
-                  <td>${s.description ?? ''}</td>
-                  <td class="actions">
-                    <button class="btn-edit" onclick="editSubject(${s.id})">Edit</button>
-                    <button class="btn-delete" onclick="deleteSubject(${s.id})">Delete</button>
-                  </td>`;
+                      <td>${s.id}</td>
+                      <td>${s.code}</td>
+                      <td>${s.name}</td>
+                      <td>${s.description ?? ''}</td>
+                      <td class="actions">
+                        <button class="btn-edit" onclick="editSubject(${s.id})">Edit</button>
+                        <button class="btn-delete" onclick="deleteSubject(${s.id})">Delete</button>
+                      </td>`;
                 tbody.appendChild(tr);
             });
         }

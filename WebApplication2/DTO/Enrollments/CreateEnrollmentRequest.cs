@@ -1,4 +1,4 @@
-namespace IE3_P1.DTO.Enrolments;
+namespace IE3_P1.DTO.Enrollments;
 
 public class CreateEnrollmentRequest
 {
